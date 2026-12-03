@@ -518,7 +518,7 @@ st.info(
     "estén balanceados y que el tamaño de ambas tablas concuerde."
 )
 st.info(
-    "📌 **Nota:** Si aparece que no converge significa que se realizaron el máximo de iteraciones posibles de esta aplicación."
+    "📌 **Nota:** Si obtiene convergió:no significa que no se logró el resultado deseado con el máximo de iteraciones posibles de esta aplicación ."
 )
 
 # 1. Subida de archivos CSV con sus respectivas keys
