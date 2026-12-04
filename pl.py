@@ -699,10 +699,13 @@ Tij = (k * Gi * Aj) / f_cij
 
 st.write("La cantidad de viajes de la zona i a j:", Tij)
 st.header("Módulo 3")
+#==============LOGIT_BINARIO==================================================================================================
 st.subheader("Logit binario", divider="yellow")
+#==============LOGIT_MULTIPLE==================================================================================================
 st.subheader("Logit múltiple", divider="orange")
 
 st.header("Módulo 4")
+#==============AIGNACION_TODO_O_NADA==================================================================================================
 st.subheader("Asignación todo o nada ", divider="red")
 st.subheader("Asignación probabilística (modelo STOCH) ", divider="violet")
 st.subheader("Asignación Frank-Wolfe ", divider="blue")
