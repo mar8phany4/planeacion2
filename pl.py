@@ -710,7 +710,7 @@ en la alternativa 1, teniendo dos alternativas. Para esto se tomarán en cuenta
 st.latex(r"z = \beta_0 + \beta_1 x_1 + \cdots + \beta_n x_n")
 
 st.markdown("""
-Donde **βₘ** es el peso de la variable m y **xₙ** el valor de la variable xₙ.
+Donde **βₘ** es el peso de la variable m y **xₘ** el valor de la variable xₘ.
 
 Con esto tenemos que la probabilidad de que se utilice la alternativa 1 para viajar (P(Y=1)) es:
 """)
