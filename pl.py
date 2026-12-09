@@ -701,6 +701,21 @@ st.write("La cantidad de viajes de la zona i a j:", Tij)
 st.header("Módulo 3")
 #==============LOGIT_BINARIO==================================================================================================
 st.subheader("Logit binario", divider="yellow")
+st.markdown("""
+El propósito de este modelo es calcular la probabilidad de que se realice un viaje
+en la alternativa 1, teniendo dos alternativas. Para esto se tomarán en cuenta
+**n variables** con sus respectivos **n pesos**.
+""")
+
+st.latex(r"z = \beta_0 + \beta_1 x_1 + \cdots + \beta_n x_n")
+
+st.markdown("""
+Donde **βₘ** es el peso de la variable m y **xₙ** el valor de la variable xₙ.
+
+Con esto tenemos que la probabilidad de que se utilice la alternativa 1 para viajar (P(Y=1)) es:
+""")
+
+st.latex(r"P(Y=1) = \frac{1}{1 + e^{-z}}")
 #==============LOGIT_MULTIPLE==================================================================================================
 st.subheader("Logit múltiple", divider="orange")
 
