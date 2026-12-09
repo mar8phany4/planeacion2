@@ -716,6 +716,118 @@ Con esto tenemos que la probabilidad de que se utilice la alternativa 1 para via
 """)
 
 st.latex(r"P(Y=1) = \frac{1}{1 + e^{-z}}")
+
+st.markdown("**¿Cómo desea ingresar los pesos y variables?**")
+opcion = st.radio("Seleccione una opción:", ["a) Usar una tabla CSV", "b) Ingresar manualmente"])
+
+lista_pesos_lgb = []
+lista_variables_lgb = []
+
+# ── OPCIÓN A: tabla CSV ──────────────────────────────────────────────────────
+if opcion == "a) Usar una tabla CSV":
+    archivo = st.file_uploader(
+        "Suba su archivo CSV con pesos y variables",
+        type="csv",
+        key="tabla_logitb"
+    )
+
+    if archivo is not None:
+        df_lgb = pd.read_csv(archivo)
+        st.write("Vista previa de la tabla:")
+        st.dataframe(df_lgb)
+
+        columnas = list(df_lgb.columns)
+
+        col_pesos_lgb = st.selectbox(
+            "Seleccione la columna que contiene los **pesos**:",
+            columnas,
+            key="col_pesos_lgb"
+        )
+        col_variables_lgb = st.selectbox(
+            "Seleccione la columna que contiene los **valores de las variables**:",
+            columnas,
+            key="col_variables_lgb"
+        )
+
+        fila_encabezado = st.radio(
+            "¿Alguna fila contiene nombres de columnas duplicados que deba eliminar?",
+            ["no", "si"],
+            key="fila_enc_lgb"
+        )
+
+        if fila_encabezado == "si":
+            idx_encabezado = st.number_input(
+                "Ingrese el índice de la fila a eliminar (0, 1, 2...):",
+                min_value=0,
+                max_value=len(df_lgb) - 1,
+                step=1,
+                key="idx_enc_lgb"
+            )
+            df_limpio_lgb = df_lgb.drop(index=int(idx_encabezado))
+        else:
+            df_limpio_lgb = df_lgb.copy()
+
+        lista_pesos_lgb = pd.to_numeric(
+            df_limpio_lgb[col_pesos_lgb], errors="coerce"
+        ).dropna().tolist()
+
+        lista_variables_lgb = pd.to_numeric(
+            df_limpio_lgb[col_variables_lgb], errors="coerce"
+        ).dropna().tolist()
+
+        st.write("Lista de pesos:", lista_pesos_lgb)
+        st.write("Lista de variables:", lista_variables_lgb)
+
+# ── OPCIÓN B: ingreso manual ─────────────────────────────────────────────────
+elif opcion == "b) Ingresar manualmente":
+    n_lgb = st.number_input(
+        "Ingrese la cantidad de variables explicativas:",
+        min_value=1, step=1, key="n_lgb"
+    )
+    n_lgb = int(n_lgb)
+
+    st.markdown("### Pesos")
+    for i in range(n_lgb):
+        peso = st.number_input(
+            f"Peso de la variable {i + 1}:",
+            key=f"peso_lgb_{i}"
+        )
+        lista_pesos_lgb.append(peso)
+
+    df_pesos_b = pd.DataFrame({
+        "Variable explicativa": [f"Variable {i + 1}" for i in range(n_lgb)],
+        "Peso": lista_pesos_lgb
+    })
+    st.dataframe(df_pesos_b)
+
+    st.markdown("### Valores de las variables")
+    for i in range(n_lgb):
+        val = st.number_input(
+            f"Valor de la variable {i + 1}:",
+            key=f"val_lgb_{i}"
+        )
+        lista_variables_lgb.append(val)
+
+    df_vals_b = pd.DataFrame({
+        "Variable explicativa": [f"Variable {i + 1}" for i in range(n_lgb)],
+        "Valor": lista_variables_lgb
+    })
+    st.dataframe(df_vals_b)
+
+# ── CÁLCULO ──────────────────────────────────────────────────────────────────
+if lista_pesos_lgb and lista_variables_lgb:
+    if len(lista_pesos_lgb) == len(lista_variables_lgb):
+        productos_lgb = [p * v for p, v in zip(lista_pesos_lgb, lista_variables_lgb)]
+        suma_utilidad_lgb = sum(productos_lgb)
+        prob_1lgb = 1 / (1 + np.exp(-suma_utilidad_lgb))
+
+        st.markdown("---")
+        st.markdown("### Resultados")
+        st.write("Productos (peso × valor):", productos_lgb)
+        st.write("Suma total (utilidad z):", round(suma_utilidad_lgb, 4))
+        st.success(f"La probabilidad de que se realice el viaje es: **{prob_1lgb:.4f}**")
+    else:
+        st.error("La cantidad de pesos y variables no coincide. Verifique su tabla.")
 #==============LOGIT_MULTIPLE==================================================================================================
 st.subheader("Logit múltiple", divider="orange")
 
