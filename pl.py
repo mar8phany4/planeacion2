@@ -703,7 +703,7 @@ st.header("Módulo 3")
 st.subheader("Logit binario", divider="yellow")
 st.markdown("""
 El propósito de este modelo es calcular la probabilidad de que se realice un viaje
-en la alternativa 1, teniendo dos alternativas. Para esto se tomarán en cuenta
+en la alternativa 1. Para esto se tomarán en cuenta
 **n variables** con sus respectivos **n pesos**.
 """)
 
