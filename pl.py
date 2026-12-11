@@ -830,7 +830,27 @@ if lista_pesos_lgb and lista_variables_lgb:
         st.error("La cantidad de pesos y variables no coincide. Verifique su tabla.")
 #==============LOGIT_MULTIPLE==================================================================================================
 st.subheader("Logit múltiple", divider="orange")
+st.markdown("""
+El propósito de este modelo es poder calcular la probabilidad de elegir cualquier 
+alternativa que deseemos (considerando más de una alternativa). Para esto tomaremos 
+en cuenta el peso de cada variable y el valor de las variables para cada alternativa.
+""")
 
+st.markdown("La utilidad de la alternativa *i* se calcula como:")
+
+st.latex(r"v_i = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_n x_{ni}")
+
+st.markdown(r"""
+Donde:
+- $\beta_m$ es el peso de la variable $m$
+- $x_{mi}$ es el valor de la variable $m$ en la alternativa $i$
+""")
+
+st.markdown("Tenemos que la probabilidad de que se realice el viaje en la alternativa *i* es:")
+
+st.latex(r"P(Y_i = 1) = \frac{e^{v_i}}{\sum_{j=1}^{J} e^{v_j}}")
+
+st.markdown("Donde **J** es la cantidad de alternativas.")
 st.header("Módulo 4")
 #==============AIGNACION_TODO_O_NADA==================================================================================================
 st.subheader("Asignación todo o nada ", divider="red")
